@@ -1,0 +1,478 @@
+/* ==========================================================================
+   PJIDx — theme tokens + component styles
+   --------------------------------------------------------------------------
+   Every visual value resolves through a --pjidx-* token. Each token reads the
+   host app's shadcn variable first and falls back to the ORIGINAL bootswatch
+   PJIDx palette when that variable is absent:
+
+       --pjidx-primary: var(--primary, #813790)
+                            |            |
+                            |            +-- original PJIDx purple
+                            +--------------- new ICM app theme (#1D3A52 navy)
+
+   So: dropped into Ali's Next.js/Capacitor app it inherits the new theme
+   (including .dark, since the host flips --primary et al.); served standalone
+   from GitHub Pages with no host variables it renders in the legacy purple.
+
+   Any single token can be overridden by the host without touching this file:
+       .pjidx-root { --pjidx-primary: #005f73; }
+   ========================================================================== */
+
+.pjidx-root {
+  /* --- palette ---------------------------------------------------------- */
+  --pjidx-primary: var(--primary, #813790);
+  --pjidx-on-primary: var(--primary-foreground, #ffffff);
+  --pjidx-bg: var(--background, #ffffff);
+  --pjidx-fg: var(--foreground, #1a1a1a);
+  --pjidx-card: var(--card, #ffffff);
+  --pjidx-card-fg: var(--card-foreground, #1a1a1a);
+  --pjidx-muted: var(--muted, #f1f3f5);
+  --pjidx-muted-fg: var(--muted-foreground, #b3b5bc);
+  --pjidx-border: var(--border, #dee2e6);
+  --pjidx-ring: var(--ring, #813790);
+
+  /* Status colours. The new theme ships --destructive but no warning/success,
+     so those chain to chart tokens before the original bootswatch values. */
+  --pjidx-danger: var(--destructive, #d9534f);
+  --pjidx-warning: var(--chart-4, #f0ad4e);
+  --pjidx-success: var(--secondary, #4bbf73);
+  --pjidx-on-status: #ffffff;
+
+  /* Pressed/hover shade. Plain fallback first for engines without color-mix. */
+  --pjidx-primary-dark: #2e1434;
+  --pjidx-primary-dark: color-mix(in srgb, var(--pjidx-primary) 72%, #000);
+  --pjidx-primary-tint: rgba(129, 55, 144, 0.08);
+  --pjidx-primary-tint: color-mix(in srgb, var(--pjidx-primary) 8%, transparent);
+
+  /* --- shape & type ----------------------------------------------------- */
+  --pjidx-radius: var(--radius, 0.5rem);
+  --pjidx-radius-sm: calc(var(--pjidx-radius) * 0.6);
+  --pjidx-font: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  --pjidx-max-width: 450px;
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  font-family: var(--pjidx-font);
+  color: var(--pjidx-fg);
+  background: var(--pjidx-bg);
+}
+
+.pjidx-root *,
+.pjidx-root *::before,
+.pjidx-root *::after {
+  box-sizing: inherit;
+}
+
+/* --- layout ------------------------------------------------------------- */
+.pjidx-screen {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1rem 5.5rem;
+  width: 100%;
+  max-width: var(--pjidx-max-width);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.pjidx-screen--hero {
+  background: var(--pjidx-primary);
+  color: var(--pjidx-on-primary);
+  max-width: none;
+  justify-content: space-between;
+}
+
+.pjidx-screen--hero .pjidx-question {
+  color: var(--pjidx-on-primary);
+}
+
+.pjidx-hero-inner {
+  width: 100%;
+  max-width: var(--pjidx-max-width);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.pjidx-logo {
+  width: 30%;
+  min-width: 96px;
+  max-width: 180px;
+  height: auto;
+  margin: 0.75rem auto;
+}
+
+.pjidx-logo--home {
+  width: 80%;
+  max-width: 340px;
+}
+
+.pjidx-question {
+  font-size: 1.35rem;
+  line-height: 1.3;
+  font-weight: 700;
+  margin: 0;
+  color: var(--pjidx-fg);
+}
+
+.pjidx-question u {
+  text-underline-offset: 3px;
+}
+
+/* --- choice buttons (radioGroupButtons) --------------------------------- */
+.pjidx-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.pjidx-choice {
+  appearance: none;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.25;
+  padding: 0.85rem 1rem;
+  width: 100%;
+  cursor: pointer;
+  color: var(--pjidx-primary);
+  background: var(--pjidx-card);
+  border: 2px solid var(--pjidx-primary);
+  border-radius: var(--pjidx-radius);
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.pjidx-choice:hover:not(:disabled) {
+  background: var(--pjidx-primary-tint);
+}
+
+.pjidx-choice:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.pjidx-choice[aria-checked="true"] {
+  color: var(--pjidx-on-primary);
+  background: var(--pjidx-primary);
+  border-color: var(--pjidx-primary);
+}
+
+.pjidx-choice:focus-visible,
+.pjidx-btn:focus-visible,
+.pjidx-key:focus-visible,
+.pjidx-toggle:focus-visible {
+  outline: 2px solid var(--pjidx-ring);
+  outline-offset: 2px;
+}
+
+/* --- test value toggles (prettyToggle) ---------------------------------- */
+.pjidx-tests {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.pjidx-test-row {
+  display: grid;
+  grid-template-columns: 35% 65%;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pjidx-test-label {
+  font-weight: 700;
+  text-align: left;
+}
+
+.pjidx-toggle {
+  appearance: none;
+  font: inherit;
+  cursor: pointer;
+  padding: 0.6rem 0.75rem;
+  min-height: 2.75rem;
+  text-align: left;
+  border-radius: var(--pjidx-radius-sm);
+  border: 1px solid var(--pjidx-border);
+  background: var(--pjidx-muted);
+  color: var(--pjidx-muted-fg);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.pjidx-toggle[aria-pressed="true"] {
+  background: var(--pjidx-primary);
+  border-color: var(--pjidx-primary);
+  color: var(--pjidx-on-primary);
+  font-weight: 600;
+}
+
+.pjidx-toggle-dot {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  flex: none;
+}
+
+.pjidx-toggle[aria-pressed="true"] .pjidx-toggle-dot {
+  background: currentColor;
+}
+
+/* --- numeric keypad ----------------------------------------------------- */
+.pjidx-readout {
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+  min-height: 2.5rem;
+  font-weight: 600;
+}
+
+.pjidx-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 55px);
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.pjidx-key {
+  appearance: none;
+  font: inherit;
+  font-size: 1.5rem;
+  height: 55px;
+  width: 55px;
+  cursor: pointer;
+  border-radius: 50%;
+  border: 1px solid var(--pjidx-primary);
+  background: var(--pjidx-card);
+  color: var(--pjidx-primary);
+}
+
+.pjidx-key:active {
+  background: var(--pjidx-primary-tint);
+}
+
+.pjidx-key--fn {
+  border-radius: 20%;
+  font-size: 1.1rem;
+}
+
+/* --- nav bar ------------------------------------------------------------ */
+.pjidx-nav {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: var(--pjidx-max-width);
+  margin: auto auto 0;
+  padding: 0.5rem 1rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  background: var(--pjidx-bg);
+}
+
+.pjidx-screen--hero .pjidx-nav {
+  background: transparent;
+}
+
+.pjidx-btn {
+  appearance: none;
+  font: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  height: 48px;
+  min-width: 48px;
+  padding: 0 0.75rem;
+  border: none;
+  border-radius: var(--pjidx-radius);
+  background: transparent;
+  color: var(--pjidx-primary);
+}
+
+.pjidx-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.pjidx-btn--round {
+  border-radius: 50%;
+  padding: 0;
+  width: 48px;
+  color: var(--pjidx-on-primary);
+  background: var(--pjidx-primary);
+  border: 1px solid var(--pjidx-on-primary);
+}
+
+.pjidx-btn--label {
+  flex-direction: column;
+  gap: 0.15rem;
+  height: auto;
+  font-size: 0.8rem;
+}
+
+.pjidx-btn svg {
+  width: 1.35em;
+  height: 1.35em;
+  fill: currentColor;
+}
+
+/* --- result card -------------------------------------------------------- */
+.pjidx-card {
+  width: 100%;
+  overflow: hidden;
+  text-align: center;
+  background: var(--pjidx-card);
+  color: var(--pjidx-card-fg);
+  border: 1px solid var(--pjidx-border);
+  border-radius: var(--pjidx-radius);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+}
+
+.pjidx-card-header {
+  font-size: 1.5rem;
+  font-weight: 800;
+  padding: 0.75rem 1rem;
+  color: var(--pjidx-on-status);
+}
+
+.pjidx-card-header--danger { background: var(--pjidx-danger); }
+.pjidx-card-header--warning { background: var(--pjidx-warning); }
+.pjidx-card-header--success { background: var(--pjidx-success); }
+
+.pjidx-card-body {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pjidx-card-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.pjidx-score {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.pjidx-summary {
+  max-height: 140px;
+  overflow-y: auto;
+  text-align: left;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--pjidx-muted-fg);
+}
+
+.pjidx-divider {
+  border: none;
+  border-top: 1px solid var(--pjidx-border);
+  margin: 0;
+}
+
+/* --- dialogs (modalDialog / sweetAlert) --------------------------------- */
+.pjidx-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.pjidx-dialog {
+  width: 100%;
+  max-width: 420px;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 1.25rem;
+  text-align: center;
+  background: var(--pjidx-card);
+  color: var(--pjidx-card-fg);
+  border-radius: var(--pjidx-radius);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.pjidx-dialog h2 {
+  font-size: 1.2rem;
+  margin: 0 0 0.75rem;
+}
+
+.pjidx-dialog p {
+  text-align: justify;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0 0 1rem;
+}
+
+.pjidx-input {
+  font: inherit;
+  font-size: 1.25rem;
+  text-align: center;
+  width: 100%;
+  padding: 0.6rem;
+  color: var(--pjidx-fg);
+  background: var(--pjidx-bg);
+  border: 1px solid var(--pjidx-border);
+  border-radius: var(--pjidx-radius-sm);
+}
+
+.pjidx-input:focus-visible {
+  outline: 2px solid var(--pjidx-ring);
+  outline-offset: 1px;
+}
+
+.pjidx-hint {
+  font-size: 0.8rem;
+  color: var(--pjidx-muted-fg);
+  margin: 0.4rem 0 0;
+}
+
+.pjidx-dialog-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.pjidx-dialog-actions .pjidx-btn {
+  flex: 1;
+  font-weight: 600;
+  color: var(--pjidx-on-primary);
+  background: var(--pjidx-primary);
+}
+
+.pjidx-dialog-actions .pjidx-btn--ghost {
+  color: var(--pjidx-primary);
+  background: transparent;
+  border: 1px solid var(--pjidx-primary);
+}
+
+.pjidx-error {
+  color: var(--pjidx-danger);
+  font-size: 0.85rem;
+  margin: 0.5rem 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pjidx-root * {
+    transition: none !important;
+  }
+}

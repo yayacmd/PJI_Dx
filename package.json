@@ -1,0 +1,21 @@
+{
+  "name": "pjidx-react",
+  "version": "1.0.0",
+  "description": "PJIDx (2018 ICM PJI diagnosis) calculator as React components",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./model": "./src/lib/pjidxModel.js",
+    "./text": "./src/lib/pjidxText.js",
+    "./styles.css": "./src/styles/pjidx.css"
+  },
+  "files": ["src"],
+  "scripts": {
+    "test": "python3 test/reference_pjidx.py 50000 && node test/parity.mjs"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "license": "UNLICENSED"
+}
